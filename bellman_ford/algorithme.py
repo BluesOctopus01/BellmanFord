@@ -34,17 +34,17 @@ def bellman_ford(
     # d[source] = 0
     distances[source] = 0
 
-    # Parcourir les arêtes V - 1 fois, car chaque passage peut
+    # Parcourir les arêtes V - 1 fois, car chaque passage peut être améliorer
     for _ in range(len(sommets) - 1):
         for arete in aretes:
             u, v, poids = arete
 
-            distance_total = distances[u] + poids
+            distance_totale = distances[u] + poids
 
             # Vérifier si ce chemin est meilleur que celui déjà connu
-            if distance_total < distances[v]:
+            if distance_totale < distances[v]:
                 # Actualiser la distance minimale connue
-                distances[v] = distance_total
+                distances[v] = distance_totale
 
                 # Mémoriser le sommet par lequel on est passé
                 predecesseurs[v] = u
@@ -52,11 +52,11 @@ def bellman_ford(
     # Effectuer un dernier passage pour détecter un cycle négatif
     for arete in aretes:
         u, v, poids = arete
-        distance_total = distances[u] + poids
+        distance_totale = distances[u] + poids
 
         # Après V - 1 passages,
         # Si un coût peut encore baisser : signaler un cycle négatif accessible.
-        if distance_total < distances[v]:
+        if distance_totale < distances[v]:
             raise ValueError("Cycle de poids négatif détecté.")
 
     return distances, predecesseurs

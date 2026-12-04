@@ -5,9 +5,13 @@ def choisir_graphe() -> Path:
     """
     Permet de choisir un graphe parmis ceux disponibles et renvoie le chemin du fichier.
     """
+
     # Remonte de 3 parents et prends tout les txt dans graphes
     dossier = Path(__file__).resolve().parents[2] / "graphes"
     chemins_graphes = list(dossier.glob("*.txt"))
+
+    if not chemins_graphes:
+        raise ValueError("Aucun graphe disponible.")
 
     choix = 0
     while not 1 <= choix <= len(chemins_graphes):

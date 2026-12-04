@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-def lire_graphe(chemin_graphe: Path) -> list[list[str | float]]:
+def lire_graphe(chemin_graphe: Path) -> list[tuple[str, str, float]]:
     """
     Lit le fichier du graphe et renvoie ses arêtes avec des poids numériques.
     ->[["A", "B", 4.0]],...]
@@ -17,7 +17,7 @@ def lire_graphe(chemin_graphe: Path) -> list[list[str | float]]:
     return aretes
 
 
-def extraire_sommets(aretes: list[list[str | float]]) -> list[str]:
+def extraire_sommets(aretes: list[tuple[str, str, float]]) -> list[str]:
     """
     Extrait les sommets des arêtes sans doublons, dans leur ordre d’apparition.
     -> ["A","B","C"]
