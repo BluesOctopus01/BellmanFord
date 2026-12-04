@@ -5,9 +5,9 @@ graph_paths: list[Path] = []
 for graph_path in Path('graphes').iterdir():
     graph_paths.append(graph_path)
 
-def choose_graph() -> str:
+def choose_graph() -> Path:
     """
-    Ouvre le fichier graphes et permet de selectioner un graphe
+    Permet de choisir un graphe et renvoie le chemin du fichier.
     """
     answer = 0
     while not 1 <= answer <= len(graph_paths):
@@ -25,4 +25,4 @@ def choose_graph() -> str:
         if not 1 <= answer <= len(graph_paths):
             print(f"Choisis un numéro entre 1 et {len(graph_paths)}.")
 
-    return(open(graph_paths[answer - 1]).read())
+    return graph_paths[answer - 1]
