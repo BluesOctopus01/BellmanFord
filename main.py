@@ -1,30 +1,34 @@
-# from bellman_ford.algorithm import formula
-from bellman_ford.algorithm import formula
-from bellman_ford.graph import create_list_vertex, open_graph
-from bellman_ford.interface.choose_graph import choose_graph
-from bellman_ford.interface.choose_vertex import choose_vertex
-from bellman_ford.interface.show_results import show_results
+# from bellman_ford.algorithme import bellman_ford
+from bellman_ford.algorithme import bellman_ford
+from bellman_ford.graphe import extraire_sommets, lire_graphe
+from bellman_ford.interface.afficher_resultats import afficher_resultats
+from bellman_ford.interface.choisir_graphe import choisir_graphe
+from bellman_ford.interface.choisir_sommet import choisir_sommet
 
 
 def main():
     """
-    Lance le choix du graphe, lit ses arêtes et demande le sommet de départ.
+    Orchestre le programme
+    Lance le choix du graphe
+    lit ses arêtes et demande le sommet de départ
+    applique la formule de bellman ford
+    affiche les résultats
     """
     try:
-        graph_path = choose_graph()
+        chemin_graphe = choisir_graphe()
 
-        edges = open_graph(graph_path)
+        aretes = lire_graphe(chemin_graphe)
 
-        vertices = create_list_vertex(edges)
+        sommets = extraire_sommets(aretes)
 
-        vertex = choose_vertex(vertices)
+        source = choisir_sommet(sommets)
 
-        distances, predecessors = formula(edges, vertex, vertices)
+        distances, predecesseurs = bellman_ford(aretes, source, sommets)
 
-        show_results(vertex, distances, predecessors)
+        afficher_resultats(source, distances, predecesseurs)
 
-    except (ValueError, OSError) as error:
-        print(f"Erreur : {error}")
+    except (ValueError, OSError) as erreur:
+        print(f"Erreur : {erreur}")
 
 
 if __name__ == "__main__":
