@@ -1,0 +1,21 @@
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnements virtuels à la racine
+/.venv/
+/venv/
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Caches des outils Python
+.mypy_cache/
+.ruff_cache/
+
+# Fichiers générés par macOS
+.DS_Store
