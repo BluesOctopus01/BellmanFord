@@ -1,9 +1,9 @@
 from pathlib import Path
 
 graph_paths: list[Path] = []
-
-for graph_path in Path('graphes').iterdir():
+for graph_path in Path("graphes").iterdir():
     graph_paths.append(graph_path)
+
 
 def choose_graph() -> Path:
     """
