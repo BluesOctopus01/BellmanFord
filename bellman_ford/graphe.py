@@ -12,8 +12,7 @@ def lire_graphe(chemin_graphe: Path) -> list[tuple[str, str, float]]:
         arete = ligne.split()
         if len(arete) != 3:
             raise ValueError(f"Ligne {numero_ligne} : trois valeurs attendues.")
-        arete[2] = float(arete[2])
-        aretes.append(arete)
+        aretes.append((arete[0], arete[1], float(arete[2])))
     return aretes
 
 
