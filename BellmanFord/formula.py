@@ -1,2 +1,0 @@
-def Formula(test):
-    pass
